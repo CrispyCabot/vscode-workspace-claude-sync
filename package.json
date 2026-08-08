@@ -1,0 +1,60 @@
+{
+  "name": "claude-workspace-sync",
+  "displayName": "Claude Workspace Sync",
+  "description": "Keeps your root CLAUDE.md pointing at every workspace folder's CLAUDE.md.",
+  "version": "0.1.0",
+  "publisher": "chrisbridewell",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeSync.sync",
+        "title": "Claude Sync: Sync root CLAUDE.md now"
+      },
+      {
+        "command": "claudeSync.openRootClaudeMd",
+        "title": "Claude Sync: Open root CLAUDE.md"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Workspace Sync",
+      "properties": {
+        "claudeSync.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic syncing of the root CLAUDE.md."
+        },
+        "claudeSync.rootClaudeMdPath": {
+          "type": "string",
+          "default": "~/.claude/CLAUDE.md",
+          "description": "Path to the root CLAUDE.md to keep in sync. Supports a leading ~ for the home directory."
+        },
+        "claudeSync.syncOnWindowFocus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Re-sync whenever this window gains focus (useful when multiple VSCode windows are open with different workspaces)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
